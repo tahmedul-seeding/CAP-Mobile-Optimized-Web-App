@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#E8DFCF">
+  <title>CAP — Community Action Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Home is the bento landing — no peeking nav, so reclaim the padding */
+    .page-scroll { padding-bottom: 24px; }
+
+    .greeting {
+      padding: 0 14px 6px;
+      font-family: var(--font-main);
+      font-weight: 400;
+      font-size: 10px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      opacity: 0.45;
+      text-align: center;
+    }
+    .game-strip {
+      margin: var(--gap) 0 0;
+      background: var(--pink);
+      border: var(--bw) solid var(--black);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--black);
+      transition: opacity 0.12s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .game-strip:active { opacity: 0.82; }
+    .game-strip-emoji  { font-size: 28px; flex-shrink: 0; }
+    .game-strip-sub    { font-weight: 400; font-size: 9px; letter-spacing: 0.07em; text-transform: uppercase; opacity: 0.55; }
+    .game-strip-title  { font-family: var(--font-display); font-size: 15px; text-transform: uppercase; margin-top: 1px; }
+    .game-strip-arrow  { margin-left: auto; font-weight: 700; font-size: 18px; opacity: 0.4; }
+
+    .join-strip {
+      margin-top: 8px;
+      background: var(--yellow);
+      border: var(--bw) solid var(--black);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--black);
+    }
+    .join-strip-text {
+      font-family: var(--font-display);
+      font-size: 15px;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <header class="site-header">
+      <span class="header-wordmark">Community Action Portal</span>
+      <div class="header-right">
+        <a href="district-champion.html" class="pill-btn">Join Us</a>
+      </div>
+    </header>
+
+    <main class="page-scroll">
+
+      <div class="home-logo-wrap">
+        <img src="assets/images/cap-logo-badge.png" alt="CAP"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none;width:70px;height:70px;border-radius:50%;background:var(--cap-gradient);border:1px solid var(--black);align-items:center;justify-content:center;font-family:var(--font-display);font-size:16px;color:var(--white);">CAP</div>
+      </div>
+
+      <p class="greeting">What will you do today?</p>
+
+      <div class="page-content" style="padding-top:10px;">
+
+        <a href="how-to.html" class="join-strip" style="text-decoration:none;margin:0 0 10px;">
+          <p class="join-strip-text">New here?<br>See how CAP works</p>
+          <span class="pill-btn" style="color:var(--black);border-color:var(--black);">Tour →</span>
+        </a>
+
+        <div class="card-grid">
+
+          <!-- Action Map -->
+          <a href="action-map.html" class="feature-card card--navy card--action-map">
+            <p class="card-eyebrow">Action Map</p>
+            <p class="card-title">Find Your Block</p>
+            <p class="card-desc">Take action in your district</p>
+            <div class="card-foot">
+              <span class="card-emoji">🗺️</span>
+              <span class="card-arrow">→</span>
+            </div>
+          </a>
+
+          <!-- Community Ballot -->
+          <a href="community-ballot.html" class="feature-card card--purple card--ballot">
+            <p class="card-eyebrow">Community Ballot</p>
+            <p class="card-title">Your Vote Shapes the City</p>
+            <p class="card-desc">Tell us what matters in your neighborhood</p>
+            <div class="card-foot">
+              <span class="card-emoji">🗳️</span>
+              <span class="card-arrow">→</span>
+            </div>
+          </a>
+
+          <!-- District Champion -->
+          <a href="district-champion.html" class="feature-card card--teal card--champion">
+            <p class="card-eyebrow">District Champion</p>
+            <p class="card-title">Become a Community Leader</p>
+            <p class="card-desc">Rep your block, drive change from the inside</p>
+            <div class="card-foot">
+              <span class="card-emoji">⭐</span>
+              <span class="card-arrow">→</span>
+            </div>
+          </a>
+
+          <!-- Resources -->
+          <a href="resources.html" class="feature-card card--green card--resources">
+            <p class="card-eyebrow">Resources</p>
+            <p class="card-title">Bills & Tools</p>
+            <p class="card-desc">Live tracker + guides</p>
+            <div class="card-foot">
+              <span class="card-emoji">📋</span>
+              <span class="card-arrow">→</span>
+            </div>
+          </a>
+
+          <!-- Webinars -->
+          <a href="webinars.html" class="feature-card card--orange card--webinars">
+            <p class="card-eyebrow">Webinars</p>
+            <p class="card-title">Learn & Grow</p>
+            <p class="card-desc">Free sessions, real skills</p>
+            <div class="card-foot">
+              <span class="card-emoji">🎙️</span>
+              <span class="card-arrow">→</span>
+            </div>
+          </a>
+
+          <!-- Dream Your City -->
+          <a href="dream-your-city.html" class="feature-card card--olive card--dream">
+            <p class="card-eyebrow">Dream Your City</p>
+            <p class="card-title">Imagine Your NYC</p>
+            <p class="card-desc">Write your dreams on the community whiteboard</p>
+            <div class="card-foot">
+              <span class="card-emoji">✨</span>
+              <span class="card-arrow">→</span>
+            </div>
+          </a>
+
+        </div>
+
+        <a href="game.html" class="game-strip">
+          <span class="game-strip-emoji">🎮</span>
+          <div>
+            <p class="game-strip-sub">Mini Game</p>
+            <p class="game-strip-title">Civic Action Challenge</p>
+          </div>
+          <span class="game-strip-arrow">→</span>
+        </a>
+
+      </div>
+    </main>
+
+    <div class="toast" id="toast"></div>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
