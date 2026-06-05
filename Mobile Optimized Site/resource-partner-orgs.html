@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#E8DFCF">
+  <title>Partner Org Resources — CAP</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .res-hero {
+      background: var(--teal);
+      border-bottom: var(--bw) solid var(--black);
+      padding: 20px 14px 18px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .org-card {
+      background: var(--white);
+      border: var(--bw) solid var(--black);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .org-card-head {
+      background: var(--teal);
+      padding: 11px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: var(--bw) solid var(--black);
+    }
+    .org-name { font-family: var(--font-display); font-size: 15px; text-transform: uppercase; line-height: 1.1; }
+    .org-visit {
+      font-family: var(--font-main); font-weight: 700; font-size: 10px;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      background: var(--black); color: var(--white);
+      padding: 5px 11px; border-radius: 999px; white-space: nowrap; text-decoration: none; flex-shrink: 0;
+    }
+    .org-list { list-style: none; padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .org-list li {
+      font-size: 12px; font-weight: 400; line-height: 1.4; padding-left: 16px; position: relative;
+    }
+    .org-list li::before { content: '→'; position: absolute; left: 0; opacity: 0.4; }
+    .org-note { padding: 11px 14px; font-size: 12px; font-weight: 400; opacity: 0.7; }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <header class="site-header">
+      <a href="resources.html" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Library
+      </a>
+      <span class="header-wordmark">Partner Orgs</span>
+      <div></div>
+    </header>
+
+    <main class="page-scroll">
+
+      <div class="res-hero">
+        <span class="section-tag section-tag--yellow" style="align-self:flex-start;">Resource Library</span>
+        <p class="section-headline">Partner Org<br>Resources</p>
+        <p class="section-sub">A growing list of incredible resources made by our partners and movement peers. Enjoy!</p>
+      </div>
+
+      <div class="page-content">
+        <div class="stack stack--lg">
+
+          <div class="org-card">
+            <div class="org-card-head">
+              <span class="org-name">Beyond Plastics</span>
+              <a href="https://www.beyondplastics.org/tools" target="_blank" rel="noopener" class="org-visit">Visit ↗</a>
+            </div>
+            <ul class="org-list">
+              <li>Create an eye-catching event table display</li>
+              <li>Create a petition</li>
+              <li>Write an effective media advisory</li>
+              <li>Write a great news release</li>
+              <li>Create an organizational sign-on letter</li>
+              <li>Organize a call-in day</li>
+              <li>Host a panel event, rally, or town hall</li>
+              <li>Write a letter to the editor that gets published</li>
+              <li>Hold an effective meeting with your representative</li>
+              <li>Host a plastic-free event</li>
+            </ul>
+          </div>
+
+          <div class="org-card">
+            <div class="org-card-head">
+              <span class="org-name">Climate Changemakers</span>
+              <a href="https://www.climatechangemakers.org/action-hub" target="_blank" rel="noopener" class="org-visit">Visit ↗</a>
+            </div>
+            <ul class="org-list">
+              <li>Write a Letter to the Editor &amp; pitch the media</li>
+              <li>Amplify a policy priority</li>
+              <li>Contact your Governor, legislators, or city &amp; county officials</li>
+              <li>Contact your Public Utility Commission</li>
+              <li>Submit a public comment</li>
+              <li>Attend or organize a town hall</li>
+              <li>Activate your network &amp; map key policy influencers</li>
+              <li>Meet with your elected official</li>
+              <li>Collaborate with local partners</li>
+            </ul>
+          </div>
+
+          <div class="org-card">
+            <div class="org-card-head">
+              <span class="org-name">Climate Justice Alliance</span>
+            </div>
+            <ul class="org-list">
+              <li>Climate justice advocacy toolkit</li>
+              <li>Mutual aid hub</li>
+            </ul>
+          </div>
+
+          <div class="org-card">
+            <div class="org-card-head">
+              <span class="org-name">All In Together</span>
+              <a href="https://aitogether.org/starter-guide-to-civic-engagement/" target="_blank" rel="noopener" class="org-visit">Visit ↗</a>
+            </div>
+            <ul class="org-list">
+              <li>Look up your reps</li>
+              <li>Tell your personal story</li>
+              <li>Set your issue priorities</li>
+              <li>Build relationships with your reps</li>
+              <li>Influence legislators &amp; meet with electeds</li>
+              <li>Participate in a town hall</li>
+              <li>Legislative advocacy cheat sheet</li>
+            </ul>
+          </div>
+
+          <div class="org-card">
+            <div class="org-card-head">
+              <span class="org-name">Climate Advocacy Lab</span>
+              <a href="https://www.climateadvocacylab.org/resources" target="_blank" rel="noopener" class="org-visit">Visit ↗</a>
+            </div>
+            <ul class="org-list">
+              <li>Research-backed advocacy resources library</li>
+            </ul>
+          </div>
+
+          <div class="org-card">
+            <div class="org-card-head">
+              <span class="org-name">US Climate Resilience Toolkit</span>
+              <a href="https://toolkit.climate.gov" target="_blank" rel="noopener" class="org-visit">Visit ↗</a>
+            </div>
+            <ul class="org-list">
+              <li>Tools &amp; case studies for building climate resilience</li>
+            </ul>
+          </div>
+
+          <div class="org-card">
+            <div class="org-card-head">
+              <span class="org-name">Mutual Aid Disaster Relief</span>
+              <a href="https://mutualaiddisasterrelief.org/resources/" target="_blank" rel="noopener" class="org-visit">Visit ↗</a>
+            </div>
+            <ul class="org-list">
+              <li>Mutual aid &amp; disaster relief resources</li>
+            </ul>
+          </div>
+
+          <div class="info-box">
+            <span class="info-icon">📬</span>
+            <p class="info-text">Have a resource? Submit it to <a href="mailto:connect@seedingsovereignty.org" style="font-weight:700;color:var(--teal-dk);">connect@seedingsovereignty.org</a></p>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#E8DFCF">
+  <title>Webinars — CAP</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .webinar-hero {
+      background: var(--orange);
+      border-bottom: var(--bw) solid var(--black);
+      padding: 20px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--white);
+    }
+    .webinar-hero .section-headline { color: var(--white); }
+    .webinar-hero .section-sub { color: rgba(255,255,255,0.75); }
+
+    .webinar-tabs {
+      display: flex;
+      border-bottom: var(--bw) solid var(--black);
+      background: var(--cream);
+      position: sticky;
+      top: 0;
+      z-index: 9;
+    }
+    .webinar-tab {
+      flex: 1;
+      padding: 12px 4px;
+      font-family: var(--font-main);
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--black);
+      opacity: 0.35;
+      border-bottom: 2px solid transparent;
+      transition: opacity 0.15s, border-color 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .webinar-tab.active { opacity: 1; border-bottom-color: var(--orange); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .host-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--cream);
+      border: var(--bw) solid rgba(0,0,0,0.15);
+      border-radius: 999px;
+      padding: 4px 9px 4px 5px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .host-avatar {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: var(--bw) solid var(--black);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px;
+    }
+
+    .embed-section {
+      background: var(--white);
+      border: var(--bw) solid var(--black);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .embed-header {
+      background: var(--orange);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .embed-header-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .past-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: var(--bw) solid rgba(0,0,0,0.08);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .past-row:last-child { border-bottom: none; }
+    .past-icon {
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      background: var(--cream);
+      border: var(--bw) solid rgba(0,0,0,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+    }
+    .past-title { font-family: var(--font-display); font-size: 13px; text-transform: uppercase; line-height: 1.1; }
+    .past-date  { font-size: 10px; font-weight: 700; opacity: 0.4; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 3px; }
+    .past-arrow { font-size: 14px; opacity: 0.25; margin-left: auto; }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <header class="site-header">
+      <a href="index.html" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back
+      </a>
+      <span class="header-wordmark">Webinars</span>
+      <div></div>
+    </header>
+
+    <main class="page-scroll">
+
+      <div class="webinar-hero">
+        <span class="section-tag section-tag--yellow" style="align-self:flex-start;color:var(--black);">Learn & Grow</span>
+        <p class="section-headline">Real Skills.<br>Real People.</p>
+        <p class="section-sub">Free sessions on organizing, policy, and making change — taught by people actually doing it.</p>
+      </div>
+
+      <div class="webinar-tabs">
+        <button class="webinar-tab active" data-tab="upcoming">Upcoming</button>
+        <button class="webinar-tab" data-tab="signup">Sign Up</button>
+        <button class="webinar-tab" data-tab="past">Past Sessions</button>
+      </div>
+
+      <!-- UPCOMING -->
+      <div class="tab-panel active" id="tab-upcoming">
+        <div class="page-content">
+          <div class="stack stack--lg">
+
+            <div class="webinar-card">
+              <div class="webinar-date-bar">
+                <span>Tue, June 17 · 6:30 PM ET</span>
+                <span class="webinar-upcoming-tag">Free</span>
+              </div>
+              <div class="webinar-body">
+                <p class="webinar-title">How to Talk to Your Council Member (And Actually Be Heard)</p>
+                <p class="webinar-meta">🎙️ 60 min · Zoom · All Levels</p>
+                <p class="webinar-desc">Break down the anxiety of meeting elected officials. Leave with a script, a strategy, and zero fear of calling your council office.</p>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <div class="host-chip"><span class="host-avatar">🌱</span>Seeding Sovereignty Team</div>
+                </div>
+                <button class="btn btn--orange" onclick="switchToSignup()">Register Free →</button>
+              </div>
+            </div>
+
+            <div class="webinar-card">
+              <div class="webinar-date-bar">
+                <span>Thu, July 10 · 7:00 PM ET</span>
+                <span class="webinar-upcoming-tag">Free</span>
+              </div>
+              <div class="webinar-body">
+                <p class="webinar-title">Climate Bills 101: What's Moving in NYC Right Now</p>
+                <p class="webinar-meta">🎙️ 75 min · Zoom · Beginner Friendly</p>
+                <p class="webinar-desc">A live walkthrough of the most important climate legislation moving through the NYC Council — and exactly how you can influence the outcome.</p>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <div class="host-chip"><span class="host-avatar">🌱</span>CAP Policy Team</div>
+                </div>
+                <button class="btn btn--orange" onclick="switchToSignup()">Register Free →</button>
+              </div>
+            </div>
+
+            <div class="webinar-card">
+              <div class="webinar-date-bar">
+                <span>Wed, July 23 · 6:00 PM ET</span>
+                <span class="webinar-upcoming-tag">Free</span>
+              </div>
+              <div class="webinar-body">
+                <p class="webinar-title">Community Organizing 101: From Your Block to City Hall</p>
+                <p class="webinar-meta">🎙️ 90 min · Zoom · All Levels</p>
+                <p class="webinar-desc">The fundamentals of grassroots organizing — how to build a base, run a campaign, and turn neighbors into a movement.</p>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <div class="host-chip"><span class="host-avatar">🌱</span>Seeding Sovereignty + Guests</div>
+                </div>
+                <button class="btn btn--orange" onclick="switchToSignup()">Register Free →</button>
+              </div>
+            </div>
+
+            <div class="info-box">
+              <span class="info-icon">📅</span>
+              <p class="info-text">Can't make it live? All webinars are recorded and shared with registered attendees within 48 hours.</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- SIGN UP -->
+      <div class="tab-panel" id="tab-signup">
+        <div class="page-content">
+          <div class="stack">
+
+            <div class="embed-section">
+              <div class="embed-header">
+                <span style="font-size:18px;">🎙️</span>
+                <p class="embed-header-title">Register for a Webinar</p>
+              </div>
+              <div style="padding:14px;">
+                <!--
+                  PASTE YOUR GIVEBUTTER EMBED CODE HERE.
+                  From Givebutter → Campaign → Embed → copy the script/iframe.
+                -->
+                <div class="iframe-placeholder" style="min-height:180px;">
+                  <span style="font-size:32px;">🎙️</span>
+                  <p style="font-family:var(--font-display);font-size:14px;text-transform:uppercase;">Givebutter Registration</p>
+                  <p style="font-size:11px;font-weight:700;margin-top:4px;">Paste your Givebutter embed code where marked in webinars.html</p>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:var(--white);border:var(--bw) solid var(--black);border-radius:var(--radius);padding:14px;">
+              <p style="font-family:var(--font-display);font-size:15px;text-transform:uppercase;margin-bottom:10px;">Or sign up directly</p>
+              <form class="form-stack" onsubmit="webinarSignup(event)">
+                <div class="form-group">
+                  <label class="form-label">Full Name*</label>
+                  <input class="form-input" type="text" required placeholder="Your name">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email*</label>
+                  <input class="form-input" type="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Which session?*</label>
+                  <select class="form-select" required>
+                    <option value="" disabled selected>Choose a webinar</option>
+                    <option>June 17 — How to Talk to Your Council Member</option>
+                    <option>July 10 — Climate Bills 101</option>
+                    <option>July 23 — Community Organizing 101</option>
+                    <option>Notify me of all upcoming sessions</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn--orange">Reserve My Spot 🎙️</button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- PAST SESSIONS -->
+      <div class="tab-panel" id="tab-past">
+        <div class="page-content">
+          <div class="stack">
+            <p class="text-xs text-dim text-upper" style="letter-spacing:0.07em;">Past Recordings</p>
+
+            <div style="background:var(--white);border:var(--bw) solid var(--black);border-radius:var(--radius);padding:0 14px;">
+              <div class="past-row">
+                <div class="past-icon">🌡️</div>
+                <div><p class="past-title">Extreme Heat & NYC Housing</p><p class="past-date">May 2026 · 58 min</p></div>
+                <span class="past-arrow">▶</span>
+              </div>
+              <div class="past-row">
+                <div class="past-icon">🌳</div>
+                <div><p class="past-title">Trees, Equity & the Urban Canopy</p><p class="past-date">April 2026 · 72 min</p></div>
+                <span class="past-arrow">▶</span>
+              </div>
+              <div class="past-row">
+                <div class="past-icon">⚡</div>
+                <div><p class="past-title">Local Law 97 — What It Means for Renters</p><p class="past-date">March 2026 · 65 min</p></div>
+                <span class="past-arrow">▶</span>
+              </div>
+              <div class="past-row">
+                <div class="past-icon">🗳️</div>
+                <div><p class="past-title">Your First Time at a Public Hearing</p><p class="past-date">February 2026 · 45 min</p></div>
+                <span class="past-arrow">▶</span>
+              </div>
+              <div class="past-row">
+                <div class="past-icon">💧</div>
+                <div><p class="past-title">Flooding, Stormwater & Climate Risk</p><p class="past-date">January 2026 · 80 min</p></div>
+                <span class="past-arrow">▶</span>
+              </div>
+            </div>
+
+            <div class="info-box">
+              <span class="info-icon">📬</span>
+              <p class="info-text">Want recordings sent to your inbox? <a href="#" onclick="switchToSignup();return false;" style="font-weight:700;color:var(--teal-dk);">Sign up for the list</a> and we'll send every session after it airs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.querySelectorAll('.webinar-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.webinar-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+      });
+    });
+    function switchToSignup() {
+      document.querySelectorAll('.webinar-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelector('[data-tab="signup"]').classList.add('active');
+      document.getElementById('tab-signup').classList.add('active');
+      window.scrollTo({ top: 0 });
+    }
+    function webinarSignup(e) {
+      e.preventDefault();
+      showToast("You're registered! Check your email for details.");
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

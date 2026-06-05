@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#E8DFCF">
+  <title>Dream Your City — CAP</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Whole page is the whiteboard: fill the area between the header
+       and the peeking nav. The iframe handles its own scrolling. */
+    .wb-scroll {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 0;
+      padding-bottom: var(--peek-h);
+    }
+    .wb-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      display: block;
+      background: var(--white);
+    }
+    /* Fallback shown only if the whiteboard can't be embedded */
+    .wb-fallback {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      padding: 28px;
+    }
+    .wb-fallback-icon { font-size: 56px; }
+    .wb-fallback-title { font-family: var(--font-display); font-size: 26px; text-transform: uppercase; line-height: 1; }
+    .wb-fallback-text { font-size: 13px; font-weight: 400; line-height: 1.6; opacity: 0.7; max-width: 280px; }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <header class="site-header">
+      <a href="index.html" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back
+      </a>
+      <span class="header-wordmark">Dream Your City</span>
+      <a href="https://www.yourworldoftext.com/~CAPDreamCity/" target="_blank" rel="noopener" class="pill-btn">Open ↗</a>
+    </header>
+
+    <main class="page-scroll wb-scroll">
+      <!--
+        Community whiteboard embed (Your World of Text).
+        NOTE: if the board ever stops rendering here, the host may be
+        blocking embedding (X-Frame-Options). The "Open ↗" button in the
+        header and the fallback below both open it in a new tab.
+      -->
+      <iframe
+        class="wb-frame"
+        src="https://www.yourworldoftext.com/~CAPDreamCity/"
+        title="Dream Your City — Community Whiteboard"
+        loading="lazy"></iframe>
+
+      <noscript>
+        <div class="wb-fallback">
+          <span class="wb-fallback-icon">✨</span>
+          <p class="wb-fallback-title">Dream Your City</p>
+          <p class="wb-fallback-text">Open the community whiteboard to write and dream whatever you want for your city.</p>
+          <a href="https://www.yourworldoftext.com/~CAPDreamCity/" target="_blank" rel="noopener" class="btn btn--olive">Open the Whiteboard →</a>
+        </div>
+      </noscript>
+    </main>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

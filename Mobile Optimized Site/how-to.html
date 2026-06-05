@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#E8DFCF">
+  <title>How To — CAP</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .howto-hero {
+      background: var(--yellow);
+      border-bottom: var(--bw) solid var(--black);
+      padding: 20px 14px 18px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .howto-hero-title { font-family: var(--font-display); font-size: 32px; text-transform: uppercase; line-height: 0.95; }
+    .howto-hero-sub { font-weight: 400; font-size: 12px; line-height: 1.5; opacity: 0.75; }
+
+    .howto-card {
+      background: var(--white);
+      border: var(--bw) solid var(--black);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      display: flex; gap: 12px; align-items: flex-start;
+    }
+    .howto-card-emoji {
+      font-size: 24px; flex-shrink: 0;
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      border: var(--bw) solid var(--black);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hc-yellow { background: var(--navy);   }
+    .hc-purple { background: var(--purple); }
+    .hc-teal   { background: var(--teal);   }
+    .hc-green  { background: var(--green);  }
+    .hc-orange { background: var(--orange); }
+    .hc-olive  { background: var(--olive);  }
+    .hc-pink   { background: var(--pink);   }
+    .howto-card-title { font-family: var(--font-display); font-size: 14px; text-transform: uppercase; line-height: 1.1; }
+    .howto-card-desc { font-size: 12px; font-weight: 400; line-height: 1.5; opacity: 0.7; margin-top: 3px; }
+
+    .nav-tip {
+      background: var(--navy);
+      color: var(--white);
+      border: var(--bw) solid var(--black);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex; gap: 12px; align-items: center;
+    }
+    .nav-tip-circle {
+      width: 42px; height: 42px; flex-shrink: 0;
+      border-radius: 50%;
+      border: var(--bw) solid var(--white);
+      background: var(--cap-gradient);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 11px; color: var(--white);
+    }
+    .nav-tip-text { font-size: 12px; font-weight: 400; line-height: 1.45; }
+    .nav-tip-text strong { font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <header class="site-header">
+      <a href="index.html" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back
+      </a>
+      <span class="header-wordmark">How To</span>
+      <div></div>
+    </header>
+
+    <main class="page-scroll">
+
+      <div class="howto-hero">
+        <span class="section-tag section-tag--navy" style="align-self:flex-start;">Welcome</span>
+        <p class="howto-hero-title">New to CAP?<br>Here's the tour.</p>
+        <p class="howto-hero-sub">CAP makes shaping your city fun and easy. Here's everything you can do — and how to get around.</p>
+      </div>
+
+      <div class="page-content">
+        <div class="stack stack--lg">
+
+          <!-- Navigation tip -->
+          <div class="nav-tip">
+            <div class="nav-tip-circle">CAP</div>
+            <p class="nav-tip-text"><strong>Tap the CAP circle</strong> at the bottom of any page to slide up the menu and jump between sections.</p>
+          </div>
+
+          <!-- Quick start -->
+          <div class="section-label-row"><h2>Start Here</h2></div>
+          <div class="step-list">
+            <div class="step-card">
+              <span class="step-num">Step 1</span>
+              <p class="step-text">Open the <strong>Action Map</strong> and find your district.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">Step 2</span>
+              <p class="step-text">Take one quick action — then fill out the <strong>Community Ballot</strong>.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">Step 3</span>
+              <p class="step-text">Love it? <strong>Become a District Champion</strong> and bring your neighbors in.</p>
+            </div>
+          </div>
+
+          <a href="action-map.html" class="btn btn--navy">Start at the Action Map →</a>
+
+          <!-- What else you can do -->
+          <div class="section-label-row"><h2>What else you can do</h2></div>
+          <div class="stack">
+
+            <a href="action-map.html" class="howto-card">
+              <span class="howto-card-emoji hc-yellow">🗺️</span>
+              <div>
+                <p class="howto-card-title">Action Map</p>
+                <p class="howto-card-desc">Find your NYC district on the map, then take quick, curated actions for your block.</p>
+              </div>
+            </a>
+
+            <a href="community-ballot.html" class="howto-card">
+              <span class="howto-card-emoji hc-purple">🗳️</span>
+              <div>
+                <p class="howto-card-title">Community Ballot</p>
+                <p class="howto-card-desc">Dream up what your neighborhood needs in a quick, playful 6-question survey.</p>
+              </div>
+            </a>
+
+            <a href="district-champion.html" class="howto-card">
+              <span class="howto-card-emoji hc-teal">⭐</span>
+              <div>
+                <p class="howto-card-title">District Champion</p>
+                <p class="howto-card-desc">Step up as a community leader for your district. No experience needed.</p>
+              </div>
+            </a>
+
+            <a href="resources.html" class="howto-card">
+              <span class="howto-card-emoji hc-green">📋</span>
+              <div>
+                <p class="howto-card-title">Resources</p>
+                <p class="howto-card-desc">Track live bills, read plain-language guides, and find tools & partner orgs.</p>
+              </div>
+            </a>
+
+            <a href="webinars.html" class="howto-card">
+              <span class="howto-card-emoji hc-orange">🎙️</span>
+              <div>
+                <p class="howto-card-title">Webinars</p>
+                <p class="howto-card-desc">Free live sessions on organizing and policy — taught by people doing the work.</p>
+              </div>
+            </a>
+
+            <a href="dream-your-city.html" class="howto-card">
+              <span class="howto-card-emoji hc-olive">✨</span>
+              <div>
+                <p class="howto-card-title">Dream Your City</p>
+                <p class="howto-card-desc">Write and doodle your dreams for the city on a shared community whiteboard.</p>
+              </div>
+            </a>
+
+            <a href="game.html" class="howto-card">
+              <span class="howto-card-emoji hc-pink">🎮</span>
+              <div>
+                <p class="howto-card-title">Civic Action Challenge</p>
+                <p class="howto-card-desc">A quick swipe game that reveals your civic archetype. Fun + a little addictive.</p>
+              </div>
+            </a>
+
+          </div>
+
+          <a href="community-ballot.html" class="btn btn--outline">Take the Community Ballot</a>
+
+        </div>
+      </div>
+
+    </main>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

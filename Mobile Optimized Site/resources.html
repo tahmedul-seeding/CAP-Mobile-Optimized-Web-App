@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#E8DFCF">
+  <title>Resource Library — CAP</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .shelf-hero {
+      background: var(--green);
+      border-bottom: var(--bw) solid var(--black);
+      padding: 20px 14px 18px;
+      color: var(--white);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .shelf-hero .section-headline { color: var(--white); }
+    .shelf-hero .section-sub { color: rgba(255,255,255,0.8); }
+
+    .book-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 8px 8px;
+    }
+    .book {
+      position: relative;
+      display: block;
+      width: 100%;
+      max-width: 380px;
+      margin-top: -12px;
+      text-decoration: none;
+      color: var(--black);
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s;
+    }
+    .book:first-child { margin-top: 0; }
+    .book:active { transform: translateY(2px) scale(0.99); }
+
+    /* stack ordering: top book in front */
+    .book:nth-child(1) { z-index: 5; }
+    .book:nth-child(2) { z-index: 4; }
+    .book:nth-child(3) { z-index: 3; }
+    .book:nth-child(4) { z-index: 2; }
+
+    .book-img {
+      width: 100%;
+      display: block;
+      filter: drop-shadow(0 4px 5px rgba(0,0,0,0.18));
+    }
+    /* Fallback colored book if the PNG isn't in place yet */
+    .book-fallback {
+      width: 100%;
+      height: 78px;
+      border: var(--bw) solid var(--black);
+      border-radius: 5px;
+      display: none;
+      box-shadow: 0 4px 5px rgba(0,0,0,0.18);
+    }
+    .book.no-img .book-img { display: none; }
+    .book.no-img .book-fallback { display: block; }
+    .fb-pink   { background: var(--pink); }
+    .fb-orange { background: var(--orange); }
+    .fb-olive  { background: var(--olive); }
+    .fb-teal   { background: var(--teal); }
+
+    .book-label {
+      position: absolute;
+      left: 50%; top: 48%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-display);
+      font-size: 15px;
+      text-transform: uppercase;
+      line-height: 1;
+      padding: 6px 13px;
+      border-radius: 6px;
+      border: var(--bw) solid var(--black);
+      white-space: nowrap;
+      box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+    }
+    .lab-pink   { background: var(--pink);   color: var(--black); }
+    .lab-orange { background: var(--orange); color: var(--white); }
+    .lab-olive  { background: var(--olive);  color: var(--white); }
+    .lab-teal   { background: var(--teal);   color: var(--black); }
+
+    .shelf-footer {
+      text-align: center;
+      padding: 8px 24px 20px;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.5;
+      opacity: 0.7;
+    }
+    .shelf-footer a { font-weight: 700; color: var(--teal-dk); }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <header class="site-header">
+      <a href="index.html" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back
+      </a>
+      <span class="header-wordmark">Resource Library</span>
+      <div></div>
+    </header>
+
+    <main class="page-scroll">
+
+      <div class="shelf-hero">
+        <span class="section-tag section-tag--yellow" style="align-self:flex-start;color:var(--black);">The Library</span>
+        <p class="section-headline">Pull a Book<br>Off the Shelf.</p>
+        <p class="section-sub">Guides, trackers, and reads from us and our movement partners. Tap a book to dig in.</p>
+      </div>
+
+      <!-- BOOK STACK — tap a book to open its page.
+           Drop the PNGs into assets/images/ with these exact names:
+             book-action-pod.png, book-bill-tracker.png, book-zine.png, book-partner-orgs.png
+           (book art only — the title bands are drawn in HTML over them) -->
+      <div class="book-stack">
+
+        <a href="resource-action-pod.html" class="book">
+          <img class="book-img" src="assets/images/book-action-pod.png" alt="Create an Action Pod"
+               onerror="this.closest('.book').classList.add('no-img')">
+          <div class="book-fallback fb-pink"></div>
+          <span class="book-label lab-pink">Create an Action Pod</span>
+        </a>
+
+        <a href="resource-bill-tracker.html" class="book">
+          <img class="book-img" src="assets/images/book-bill-tracker.png" alt="Bill Tracker"
+               onerror="this.closest('.book').classList.add('no-img')">
+          <div class="book-fallback fb-orange"></div>
+          <span class="book-label lab-orange">Bill Tracker</span>
+        </a>
+
+        <a href="resource-zine.html" class="book">
+          <img class="book-img" src="assets/images/book-zine.png" alt="Climate Justice Zine"
+               onerror="this.closest('.book').classList.add('no-img')">
+          <div class="book-fallback fb-olive"></div>
+          <span class="book-label lab-olive">Climate Justice Zine</span>
+        </a>
+
+        <a href="resource-partner-orgs.html" class="book">
+          <img class="book-img" src="assets/images/book-partner-orgs.png" alt="Partner Org Resources"
+               onerror="this.closest('.book').classList.add('no-img')">
+          <div class="book-fallback fb-teal"></div>
+          <span class="book-label lab-teal">Partner Org Resources</span>
+        </a>
+
+      </div>
+
+      <p class="shelf-footer">
+        Have a resource to add?<br>
+        <a href="mailto:connect@seedingsovereignty.org">connect@seedingsovereignty.org</a>
+      </p>
+
+    </main>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#E8DFCF">
+  <title>Climate Justice Zine — CAP</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .zine-scroll {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 0;
+      padding-bottom: var(--peek-h);
+    }
+    .zine-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      display: block;
+      background: var(--black);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <header class="site-header">
+      <a href="resources.html" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Library
+      </a>
+      <span class="header-wordmark">Climate Justice Zine</span>
+      <a href="https://heyzine.com/flip-book/c243d44918.html" target="_blank" rel="noopener" class="pill-btn">Open ↗</a>
+    </header>
+
+    <main class="page-scroll zine-scroll">
+      <!-- Heyzine flipbook — swipe/tap to turn pages. -->
+      <iframe
+        class="zine-frame"
+        src="https://heyzine.com/flip-book/c243d44918.html"
+        title="Climate Justice Zine"
+        allowfullscreen=""
+        allow="clipboard-write"
+        loading="lazy"></iframe>
+    </main>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

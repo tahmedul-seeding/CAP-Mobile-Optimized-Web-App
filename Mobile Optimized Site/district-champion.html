@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#E8DFCF">
+  <title>District Champion — CAP</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .champion-hero {
+      background: var(--teal);
+      border-bottom: var(--bw) solid var(--black);
+      padding: 18px 18px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .champion-badge {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: var(--bw) solid var(--black);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+    .champion-hero-title {
+      font-family: var(--font-display);
+      font-size: 24px; text-transform: uppercase; line-height: 0.95;
+    }
+    .champion-hero-sub {
+      font-family: var(--font-main);
+      font-weight: 400; font-size: 12px; line-height: 1.45; opacity: 0.78; margin-top: 4px;
+    }
+    .apply-label {
+      font-family: var(--font-display);
+      font-size: 22px; text-transform: uppercase; line-height: 1;
+    }
+    .form-divider { display: flex; align-items: center; gap: 10px; margin: 2px 0; }
+    .form-divider::before, .form-divider::after {
+      content: ''; flex: 1; height: 1px; background: rgba(0,0,0,0.1); border-radius: 999px;
+    }
+    .form-divider span {
+      font-size: 9px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; opacity: 0.35;
+    }
+    .success-screen {
+      display: none; flex-direction: column; align-items: center;
+      text-align: center; gap: 14px; padding: 36px 20px;
+    }
+    .success-screen.active { display: flex; }
+    .success-icon   { font-size: 64px; }
+    .success-title  { font-family: var(--font-display); font-size: 32px; text-transform: uppercase; line-height: 1; }
+    .success-sub    { font-size: 13px; font-weight: 400; line-height: 1.6; opacity: 0.65; }
+    .two-col        { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .checkbox-group { display: flex; gap: 10px; align-items: flex-start; }
+    .checkbox-group input[type="checkbox"] { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; accent-color: var(--teal-dk); }
+    .checkbox-label { font-size: 12px; font-weight: 400; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <header class="site-header">
+      <a href="index.html" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back
+      </a>
+      <span class="header-wordmark">District Champion</span>
+      <div></div>
+    </header>
+
+    <main class="page-scroll">
+
+      <!-- Compact hero: badge + concise explanation -->
+      <div class="champion-hero">
+        <div class="champion-badge">⭐</div>
+        <div>
+          <p class="champion-hero-title">Become a District Champion</p>
+          <p class="champion-hero-sub">Be the community member who leads civic action in your NYC Council District — connecting neighbors and driving change. No experience needed.</p>
+        </div>
+      </div>
+
+      <div class="page-content">
+        <div class="stack stack--lg" id="main-content">
+
+          <!-- 4 perk bubbles -->
+          <div class="perks-grid">
+            <div class="perk-card">
+              <span class="perk-card-icon">📣</span>
+              <p class="perk-card-title">Amplify Your Block</p>
+              <p class="perk-card-desc">Organize neighbors and lead local actions</p>
+            </div>
+            <div class="perk-card">
+              <span class="perk-card-icon">🎓</span>
+              <p class="perk-card-title">Free Training</p>
+              <p class="perk-card-desc">Exclusive workshops on policy & organizing</p>
+            </div>
+            <div class="perk-card">
+              <span class="perk-card-icon">🤝</span>
+              <p class="perk-card-title">Real Access</p>
+              <p class="perk-card-desc">Direct connection to council offices & orgs</p>
+            </div>
+            <div class="perk-card">
+              <span class="perk-card-icon">🌱</span>
+              <p class="perk-card-title">Grow Your Voice</p>
+              <p class="perk-card-desc">Build skills that last beyond any one bill</p>
+            </div>
+          </div>
+
+          <!-- Form -->
+          <div>
+            <p class="apply-label">Apply Now</p>
+            <p class="section-sub mt-4">Takes 2 minutes — we'll be in touch within a week.</p>
+          </div>
+
+          <form class="form-stack" id="champion-form" onsubmit="submitChampion(event)">
+
+            <div class="form-divider"><span>About You</span></div>
+
+            <div class="two-col">
+              <div class="form-group">
+                <label class="form-label">First Name*</label>
+                <input class="form-input" id="ch-first" type="text" required placeholder="First">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Last Name*</label>
+                <input class="form-input" id="ch-last" type="text" required placeholder="Last">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Email*</label>
+              <input class="form-input" id="ch-email" type="email" required placeholder="your@email.com">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Phone (optional)</label>
+              <input class="form-input" id="ch-phone" type="tel" placeholder="(212) 000-0000">
+            </div>
+
+            <div class="form-divider"><span>Your District</span></div>
+
+            <div class="form-group">
+              <label class="form-label">Neighborhood*</label>
+              <input class="form-input" id="ch-neighborhood" type="text" required placeholder="e.g. Flatbush, Brooklyn">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">NYC Council District (if known)</label>
+              <input class="form-input" id="ch-district" type="text" placeholder="e.g. District 14">
+              <span class="form-hint">Not sure? Find yours at council.nyc.gov</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">How do you know your community?</label>
+              <select class="form-select" id="ch-connection">
+                <option value="" disabled selected>Select one</option>
+                <option>I've lived here for years</option>
+                <option>I work / go to school here</option>
+                <option>I'm a community organizer</option>
+                <option>I'm a faith / neighborhood leader</option>
+                <option>I'm new but passionate</option>
+              </select>
+            </div>
+
+            <div class="form-divider"><span>Your Why</span></div>
+
+            <div class="form-group">
+              <label class="form-label">Why do you want to be a District Champion?*</label>
+              <textarea class="form-textarea" id="ch-why" required placeholder="Tell us what drives you. What do you want to see change in your neighborhood?"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">What's one issue you'd focus on?</label>
+              <input class="form-input" id="ch-issue" type="text" placeholder="e.g. tree canopy, flooding, housing...">
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="ch-consent" required>
+              <label class="checkbox-label" for="ch-consent">I want to receive updates from Seeding Sovereignty and CAP. I can unsubscribe anytime.</label>
+            </div>
+
+            <button type="submit" class="btn btn--teal">Submit Application ⭐</button>
+
+          </form>
+        </div>
+
+        <div class="success-screen" id="success-screen">
+          <span class="success-icon">⭐</span>
+          <p class="success-title">You're in the game!</p>
+          <p class="success-sub">We received your application and we're stoked. A Seeding Sovereignty team member will reach out within a week.</p>
+          <a href="action-map.html" class="btn btn--black" style="width:100%;">Find an Action →</a>
+          <a href="community-ballot.html" class="btn btn--teal" style="width:100%;">Take the Community Ballot</a>
+          <a href="index.html" class="btn btn--outline" style="width:100%;">Back to Home</a>
+        </div>
+      </div>
+
+    </main>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    /* Same Google Apps Script Web App URL as the ballot — submissions
+       are routed to the "Champion Signups" tab via type:'champion'. */
+    const CHAMPION_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzfxDLSFCvH7niNSxbY7_vZn1nwK9YtnN0jrAUCF6UqQpq_V8PfwbwAzTEaQkRdG5p0/exec';
+
+    function v(id) { return (document.getElementById(id).value || '').trim(); }
+
+    function submitChampion(e) {
+      e.preventDefault();
+
+      const data = {
+        type:         'champion',
+        timestamp:    new Date().toISOString(),
+        firstName:    v('ch-first'),
+        lastName:     v('ch-last'),
+        email:        v('ch-email'),
+        phone:        v('ch-phone'),
+        neighborhood: v('ch-neighborhood'),
+        district:     v('ch-district'),
+        connection:   v('ch-connection'),
+        why:          v('ch-why'),
+        issue:        v('ch-issue'),
+        consent:      document.getElementById('ch-consent').checked ? 'Yes' : 'No'
+      };
+
+      if (CHAMPION_ENDPOINT) {
+        fetch(CHAMPION_ENDPOINT, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(data)
+        }).catch(() => {/* fire-and-forget */});
+      } else {
+        console.log('Champion signup (no endpoint set):', data);
+      }
+
+      document.getElementById('main-content').style.display = 'none';
+      document.getElementById('success-screen').classList.add('active');
+      document.querySelector('.page-scroll').scrollTo({ top: 0 });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#E8DFCF">
+  <title>Civic Action Challenge — CAP</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* === INTRO === */
+    .game-intro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+      padding: 28px 20px;
+    }
+    .game-big-icon { font-size: 72px; line-height: 1; }
+    .game-intro-title {
+      font-family: var(--font-display);
+      font-size: 34px;
+      text-transform: uppercase;
+      line-height: 0.95;
+    }
+    .game-intro-sub {
+      font-family: var(--font-main);
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.6;
+      opacity: 0.65;
+    }
+    .rules-card {
+      background: var(--white);
+      border: var(--bw) solid var(--black);
+      border-radius: var(--radius);
+      padding: 14px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      text-align: left;
+    }
+    .rules-title { font-family: var(--font-display); font-size: 14px; text-transform: uppercase; margin-bottom: 2px; }
+    .rule-row { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; }
+    .rule-icon { font-size: 18px; flex-shrink: 0; }
+
+    /* === PLAY === */
+    #screen-play { display: none; flex-direction: column; }
+
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--black);
+      color: var(--white);
+      border-bottom: var(--bw) solid var(--black);
+    }
+    .score-item { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+    .score-item-label { font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.45; }
+    .score-item-val   { font-family: var(--font-display); font-size: 22px; line-height: 1; }
+
+    .card-area {
+      position: relative;
+      height: 340px;
+      margin: 14px;
+      flex-shrink: 0;
+    }
+
+    .scenario-card {
+      position: absolute;
+      inset: 0;
+      background: var(--white);
+      border: var(--bw) solid var(--black);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.35s cubic-bezier(.25,.46,.45,.94), opacity 0.25s;
+    }
+    .scenario-card.behind  { transform: scale(0.94) translateY(10px); z-index: 0; pointer-events: none; }
+    .scenario-card.active  { z-index: 2; }
+    .scenario-card.exit-left  { transform: translateX(-130%) rotate(-10deg); opacity: 0; }
+    .scenario-card.exit-right { transform: translateX(130%)  rotate(10deg);  opacity: 0; }
+
+    .scenario-district {
+      display: inline-flex; align-items: center;
+      font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px;
+      border: var(--bw) solid var(--black);
+      align-self: flex-start;
+    }
+    .scenario-title {
+      font-family: var(--font-display);
+      font-size: 20px; text-transform: uppercase; line-height: 1; flex: 1;
+    }
+    .scenario-context {
+      font-size: 12px; font-weight: 700; line-height: 1.5; opacity: 0.6;
+      padding-top: 8px; border-top: var(--bw) solid rgba(0,0,0,0.08);
+    }
+    .scenario-q { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .swipe-hint {
+      position: absolute;
+      top: 14px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 999px; border: var(--bw) solid currentColor;
+      opacity: 0; pointer-events: none; z-index: 10;
+      transition: opacity 0.15s;
+    }
+    .swipe-hint.act  { color: var(--green);  background: var(--green-pale); opacity: 1; }
+    .swipe-hint.skip { color: var(--orange); background: var(--pink);       opacity: 1; }
+
+    .action-btns { display: flex; gap: 8px; padding: 0 14px 14px; }
+    .action-btns .btn { flex: 1; padding: 13px 10px; font-size: 12px; }
+
+    .feedback-flash {
+      position: absolute;
+      inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none; z-index: 200;
+    }
+    .feedback-pill {
+      font-family: var(--font-display);
+      font-size: 28px; text-transform: uppercase;
+      padding: 12px 24px; border-radius: 999px;
+      border: var(--bw) solid var(--black);
+      opacity: 0; transform: scale(0.8);
+      transition: opacity 0.15s, transform 0.15s;
+    }
+    .feedback-pill.show { opacity: 1; transform: scale(1); }
+    .feedback-pill.act  { background: var(--yellow); }
+    .feedback-pill.skip { background: var(--pink);   }
+
+    /* === RESULT === */
+    #screen-result {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      padding: 28px 20px;
+    }
+    .result-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.4; }
+    .archetype-card {
+      width: 100%; border: var(--bw) solid var(--black); border-radius: 16px;
+      padding: 24px 18px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .archetype-emoji { font-size: 56px; }
+    .archetype-name  { font-family: var(--font-display); font-size: 28px; text-transform: uppercase; line-height: 1; }
+    .archetype-desc  { font-size: 13px; font-weight: 700; line-height: 1.6; opacity: 0.7; }
+    .result-stats { display: flex; gap: 8px; width: 100%; }
+    .result-stat {
+      flex: 1; background: var(--white); border: var(--bw) solid var(--black);
+      border-radius: var(--radius); padding: 12px 8px;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .result-stat-val   { font-family: var(--font-display); font-size: 30px; line-height: 1; }
+    .result-stat-label { font-size: 9px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.45; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <header class="site-header">
+      <a href="index.html" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back
+      </a>
+      <span class="header-wordmark">Civic Challenge</span>
+      <span class="pill-btn" id="hdr-score" style="display:none;">0 pts</span>
+    </header>
+
+    <main class="page-scroll" id="main-scroll">
+
+      <!-- INTRO -->
+      <div id="screen-intro" class="game-intro">
+        <span class="game-big-icon">🎮</span>
+        <p class="game-intro-title">Civic Action Challenge</p>
+        <p class="game-intro-sub">Real scenarios from NYC neighborhoods. You decide — act or skip? Find out what kind of civic player you are.</p>
+        <div class="rules-card">
+          <p class="rules-title">How to Play</p>
+          <div class="rule-row"><span class="rule-icon">✅</span>Tap <strong>ACT</strong> if you'd take this civic action</div>
+          <div class="rule-row"><span class="rule-icon">⏭️</span>Tap <strong>SKIP</strong> if it's not for you right now</div>
+          <div class="rule-row"><span class="rule-icon">⭐</span>Every action = points. Discover your civic archetype!</div>
+          <div class="rule-row"><span class="rule-icon">🃏</span>8 scenarios · ~3 minutes</div>
+        </div>
+        <button class="btn btn--black" style="width:100%;" onclick="startGame()">Let's Go →</button>
+      </div>
+
+      <!-- PLAY -->
+      <div id="screen-play">
+        <div class="score-bar">
+          <div class="score-item"><span class="score-item-label">Points</span><span class="score-item-val" id="score-display">0</span></div>
+          <div class="score-item"><span class="score-item-label">Card</span><span class="score-item-val" id="card-display">1/8</span></div>
+          <div class="score-item"><span class="score-item-label">Actions</span><span class="score-item-val" id="acts-display">0</span></div>
+        </div>
+        <div class="card-area" id="card-area">
+          <div class="swipe-hint" id="swipe-hint"></div>
+        </div>
+        <div class="action-btns">
+          <button class="btn btn--orange" onclick="answer('skip')">⏭ Skip</button>
+          <button class="btn btn--green"  onclick="answer('act')">✅ Act</button>
+        </div>
+        <div class="feedback-flash" id="feedback-flash">
+          <div class="feedback-pill" id="feedback-pill"></div>
+        </div>
+      </div>
+
+      <!-- RESULT -->
+      <div id="screen-result"></div>
+
+    </main>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    const scenarios = [
+      { tag: '📍 District 14 · Brownsville', tagColor: '#F6DB00', title: 'Sign a petition to add a cooling center in your district', context: 'Summer heat in Brownsville hits harder than anywhere else in Brooklyn. A petition is circulating to fund a 24/7 cooling center at the local community center.', q: 'Would you sign it?', points: 10 },
+      { tag: '📍 District 7 · Washington Heights', tagColor: '#B7E1CD', title: 'Show up to a public hearing on the new tree canopy bill', context: 'The City Council is holding a hearing on a bill to plant 50,000 trees in underserved districts. Community testimony could be the deciding factor.', q: 'Would you go?', points: 30 },
+      { tag: '📍 District 39 · Park Slope', tagColor: '#B683CC', title: 'Email your council member about Local Law 97 implementation', context: 'Your council member is on the fence about funding LL97 compliance support for small landlords and renters. One personalized email could change their vote.', q: 'Would you send the email?', points: 20 },
+      { tag: '📍 Citywide', tagColor: '#FFA8A6', title: 'Attend a "Dream Your City" community assembly', context: 'CAP is hosting a community dreaming session next Saturday. 2 hours. Snacks provided. Your ideas get turned into policy proposals.', q: 'Would you go?', points: 25 },
+      { tag: '📍 District 1 · Lower Manhattan', tagColor: '#63B7B5', title: 'Share a CAP action on your social media', context: 'A new climate bill is stuck in committee. CAP is asking people to spread the word so more New Yorkers know it exists and contact their reps.', q: 'Would you post it?', points: 10 },
+      { tag: '📍 Your Block', tagColor: '#F6DB00', title: 'Talk to one neighbor about a local issue you care about', context: 'Change starts with one conversation. Maybe it\'s the flooding every time it rains. Maybe it\'s the broken streetlight. You bring it up.', q: 'Would you say something?', points: 15 },
+      { tag: '📍 Citywide', tagColor: '#EF4900', title: 'Apply to be a District Champion for your area', context: 'CAP is recruiting District Champions — community members who take a lead role in civic engagement for their council district. No experience required.', q: 'Would you apply?', points: 40 },
+      { tag: '📍 Citywide', tagColor: '#B7E1CD', title: 'Watch a 30-min webinar on how bills become law in NYC', context: 'Understanding the process is the first step to changing it. CAP\'s next webinar breaks down the full lifecycle of NYC legislation — jargon-free.', q: 'Would you tune in?', points: 15 },
+    ];
+
+    const archetypes = [
+      { min: 0,   max: 39,  name: 'Curious Newcomer',   emoji: '🌱', color: '#B7E1CD', desc: 'You\'re just getting started — and that\'s exactly where every changemaker begins. Keep showing up.' },
+      { min: 40,  max: 79,  name: 'Community Builder',  emoji: '🤝', color: '#63B7B5', desc: 'You show up for your neighbors. You understand that small actions add up to big change.' },
+      { min: 80,  max: 109, name: 'Civic Strategist',   emoji: '🎯', color: '#F6DB00', desc: 'You pick your battles wisely and know how to use civic tools to maximum effect.' },
+      { min: 110, max: 165, name: 'District Champion',  emoji: '⭐', color: '#EF4900', desc: 'You are the person your neighborhood needs. Bold, committed, and ready to lead. Have you applied yet?' },
+    ];
+
+    let score = 0, acts = 0, current = 0, isAnimating = false;
+
+    function startGame() {
+      document.getElementById('screen-intro').style.display = 'none';
+      const play = document.getElementById('screen-play');
+      play.style.display = 'flex';
+      play.style.flexDirection = 'column';
+      document.getElementById('hdr-score').style.display = '';
+      renderCard();
+    }
+
+    function renderCard() {
+      const area = document.getElementById('card-area');
+      // Remove old cards (keep swipe-hint and feedback)
+      area.querySelectorAll('.scenario-card').forEach(c => c.remove());
+
+      if (current + 1 < scenarios.length) area.insertBefore(buildCard(scenarios[current + 1], 'behind'), area.firstChild);
+      if (current < scenarios.length) {
+        const card = buildCard(scenarios[current], 'active');
+        area.appendChild(card);
+        addSwipe(card);
+      }
+      document.getElementById('card-display').textContent = `${current + 1}/${scenarios.length}`;
+    }
+
+    function buildCard(s, cls) {
+      const card = document.createElement('div');
+      card.className = `scenario-card ${cls}`;
+      card.innerHTML = `
+        <span class="scenario-district" style="background:${s.tagColor};">${s.tag}</span>
+        <p class="scenario-title">${s.title}</p>
+        <div class="scenario-context">${s.context}</div>
+        <p class="scenario-q">${s.q}</p>
+      `;
+      return card;
+    }
+
+    function addSwipe(card) {
+      let startX = 0, dragging = false;
+      card.addEventListener('pointerdown', e => { startX = e.clientX; dragging = true; card.style.transition = 'none'; });
+      card.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        card.style.transform = `translateX(${dx}px) rotate(${dx * 0.04}deg)`;
+        const hint = document.getElementById('swipe-hint');
+        if (dx > 40) { hint.textContent = '✅ Act'; hint.className = 'swipe-hint act'; }
+        else if (dx < -40) { hint.textContent = '⏭ Skip'; hint.className = 'swipe-hint skip'; }
+        else { hint.className = 'swipe-hint'; }
+      });
+      card.addEventListener('pointerup', e => {
+        if (!dragging) return;
+        dragging = false; card.style.transition = '';
+        document.getElementById('swipe-hint').className = 'swipe-hint';
+        const dx = e.clientX - startX;
+        if (dx > 80) answer('act');
+        else if (dx < -80) answer('skip');
+        else card.style.transform = '';
+      });
+    }
+
+    function answer(choice) {
+      if (isAnimating || current >= scenarios.length) return;
+      isAnimating = true;
+      const card = document.querySelector('.scenario-card.active');
+      if (choice === 'act') {
+        score += scenarios[current].points; acts++;
+        flashFeedback('act', `+${scenarios[current].points}`);
+        card.classList.add('exit-right');
+      } else {
+        flashFeedback('skip', 'Skip');
+        card.classList.add('exit-left');
+      }
+      updateBar();
+      setTimeout(() => { current++; isAnimating = false; current >= scenarios.length ? showResult() : renderCard(); }, 360);
+    }
+
+    function updateBar() {
+      document.getElementById('score-display').textContent = score;
+      document.getElementById('acts-display').textContent = acts;
+      document.getElementById('hdr-score').textContent = score + ' pts';
+    }
+
+    function flashFeedback(type, text) {
+      const pill = document.getElementById('feedback-pill');
+      pill.textContent = text;
+      pill.className = `feedback-pill ${type} show`;
+      setTimeout(() => { pill.className = `feedback-pill ${type}`; }, 500);
+    }
+
+    function showResult() {
+      document.getElementById('screen-play').style.display = 'none';
+      const result = document.getElementById('screen-result');
+      result.style.display = 'flex';
+      result.style.flexDirection = 'column';
+
+      const arch = archetypes.find(a => score >= a.min && score <= a.max) || archetypes[archetypes.length - 1];
+
+      result.innerHTML = `
+        <p class="result-eyebrow">Your Civic Archetype</p>
+        <div class="archetype-card" style="background:${arch.color};">
+          <span class="archetype-emoji">${arch.emoji}</span>
+          <p class="archetype-name">${arch.name}</p>
+          <p class="archetype-desc">${arch.desc}</p>
+        </div>
+        <div class="result-stats">
+          <div class="result-stat"><span class="result-stat-val">${score}</span><span class="result-stat-label">Points Earned</span></div>
+          <div class="result-stat"><span class="result-stat-val">${acts}</span><span class="result-stat-label">Actions Taken</span></div>
+          <div class="result-stat"><span class="result-stat-val">${scenarios.length - acts}</span><span class="result-stat-label">Skipped</span></div>
+        </div>
+        <a href="action-map.html" class="btn btn--black" style="width:100%;">Turn It Into Real Action →</a>
+        ${score >= 40 && acts >= 3
+          ? `<a href="district-champion.html" class="btn btn--yellow" style="width:100%;">Apply to be a District Champion ⭐</a>`
+          : `<a href="community-ballot.html" class="btn btn--purple" style="width:100%;">Take the Community Ballot →</a>`
+        }
+        <button class="btn btn--outline" style="width:100%;" onclick="resetGame()">Play Again ↺</button>
+      `;
+    }
+
+    function resetGame() {
+      score = 0; acts = 0; current = 0; isAnimating = false;
+      document.getElementById('screen-result').style.display = 'none';
+      document.getElementById('screen-result').innerHTML = '';
+      document.getElementById('hdr-score').style.display = 'none';
+      updateBar();
+      const intro = document.getElementById('screen-intro');
+      intro.style.display = 'flex';
+      intro.style.flexDirection = 'column';
+    }
+  </script>
+</body>
+</html>

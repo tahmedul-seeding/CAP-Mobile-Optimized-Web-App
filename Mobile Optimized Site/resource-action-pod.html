@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#E8DFCF">
+  <title>Create an Action Pod — CAP</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .res-hero {
+      background: var(--pink);
+      border-bottom: var(--bw) solid var(--black);
+      padding: 20px 14px 18px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .pod-step {
+      background: var(--white);
+      border: var(--bw) solid var(--black);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .pod-step-top { display: flex; align-items: center; gap: 10px; }
+    .pod-step-num {
+      width: 30px; height: 30px; flex-shrink: 0;
+      border-radius: 50%; border: var(--bw) solid var(--black);
+      background: var(--pink); color: var(--black);
+      font-family: var(--font-display); font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pod-step-title { font-family: var(--font-display); font-size: 16px; text-transform: uppercase; line-height: 1; }
+    .pod-step-body { font-size: 13px; font-weight: 400; line-height: 1.55; opacity: 0.8; }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <header class="site-header">
+      <a href="resources.html" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Library
+      </a>
+      <span class="header-wordmark">Action Pod</span>
+      <div></div>
+    </header>
+
+    <main class="page-scroll">
+
+      <div class="res-hero">
+        <span class="section-tag section-tag--yellow" style="align-self:flex-start;">Guide</span>
+        <p class="section-headline">Create an<br>Action Pod</p>
+        <p class="section-sub">Five steps to start a climate justice action group with people you trust.</p>
+      </div>
+
+      <div class="page-content">
+        <div class="stack">
+
+          <div class="pod-step">
+            <div class="pod-step-top">
+              <span class="pod-step-num">1</span>
+              <span class="pod-step-title">Gather Your Pod</span>
+            </div>
+            <p class="pod-step-body">Recruit 4–8 trusted people who share your climate concerns. Aim for a diversity of perspectives and skill sets — logistics, storytelling, and local organizing connections all help.</p>
+          </div>
+
+          <div class="pod-step">
+            <div class="pod-step-top">
+              <span class="pod-step-num">2</span>
+              <span class="pod-step-title">Lay Out Your Purpose</span>
+            </div>
+            <p class="pod-step-body">Write a clear mission statement together. It can be specific — like pressuring your city council to pass a renewable energy ordinance — or broader coalition work on climate justice policy.</p>
+          </div>
+
+          <div class="pod-step">
+            <div class="pod-step-top">
+              <span class="pod-step-num">3</span>
+              <span class="pod-step-title">Convene</span>
+            </div>
+            <p class="pod-step-body">Hold a first meeting somewhere comfortable to build real connection. Set your logistics: how often you'll meet, how you'll make decisions, and group norms around respect, equity, and accountability.</p>
+          </div>
+
+          <div class="pod-step">
+            <div class="pod-step-top">
+              <span class="pod-step-num">4</span>
+              <span class="pod-step-title">Ground</span>
+            </div>
+            <p class="pod-step-body">Build shared knowledge of the policies, decision-makers, and community demands that matter. Add emotional grounding — readings or check-in rounds — to stay resilient and aligned with justice.</p>
+          </div>
+
+          <div class="pod-step">
+            <div class="pod-step-top">
+              <span class="pod-step-num">5</span>
+              <span class="pod-step-title">Act</span>
+            </div>
+            <p class="pod-step-body">Take concrete action — legislative meetings, petition drives, public hearings. Break tasks into clear roles, then debrief afterward to assess what worked and plan your next move.</p>
+          </div>
+
+          <div class="info-box">
+            <span class="info-icon">🌱</span>
+            <p class="info-text">Questions or want support starting your pod? Reach us at <a href="mailto:connect@seedingsovereignty.org" style="font-weight:700;color:var(--teal-dk);">connect@seedingsovereignty.org</a></p>
+          </div>
+
+          <a href="https://docs.google.com/document/d/18qCHrP5iOTmtku69SjvoNqM4wDANliJ-PhRz34Fz0m4/edit" target="_blank" rel="noopener" class="btn btn--outline">Open the Full Guide ↗</a>
+          <a href="district-champion.html" class="btn btn--teal">Become a District Champion</a>
+
+        </div>
+      </div>
+
+    </main>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

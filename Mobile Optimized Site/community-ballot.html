@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#E8DFCF">
+  <title>Community Ballot — CAP</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .ballot-hero {
+      background: var(--purple);
+      border-bottom: var(--bw) solid var(--black);
+      padding: 20px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ballot-hero-title {
+      font-family: var(--font-display);
+      font-size: 30px;
+      line-height: 0.98;
+      text-transform: uppercase;
+    }
+    .ballot-hero-sub {
+      font-family: var(--font-main);
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 1.5;
+      opacity: 0.7;
+    }
+    .ballot-q-hint { font-size: 12px; font-weight: 400; opacity: 0.55; margin-top: 7px; }
+
+    .ballot-complete {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      padding: 36px 20px;
+    }
+    .ballot-complete.active { display: flex; }
+    .ballot-complete-icon  { font-size: 64px; }
+    .ballot-complete-title { font-family: var(--font-display); font-size: 32px; text-transform: uppercase; line-height: 1; }
+    .ballot-complete-sub   { font-size: 13px; font-weight: 400; line-height: 1.6; opacity: 0.65; }
+
+    .rating-row { display: flex; gap: 7px; justify-content: space-between; }
+    .rating-btn {
+      flex: 1; aspect-ratio: 1;
+      border: var(--bw) solid var(--black);
+      border-radius: var(--radius);
+      background: var(--white);
+      font-size: 22px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.12s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .rating-btn.selected { background: var(--purple); }
+    .rating-labels {
+      display: flex; justify-content: space-between;
+      font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.4;
+    }
+
+    /* Drag-to-rank list (Q2) */
+    .rank-list { padding: 0 14px; display: flex; flex-direction: column; gap: 8px; }
+    .rank-item {
+      display: flex; align-items: center; gap: 11px;
+      background: var(--white);
+      border: var(--bw) solid var(--black);
+      border-radius: 12px;
+      padding: 7px 10px 7px 8px;
+      touch-action: none;       /* let pointer drag work without scrolling */
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .rank-item.dragging { box-shadow: 0 8px 22px rgba(0,0,0,0.25); }
+    .rank-placeholder {
+      border: 1px dashed rgba(0,0,0,0.3);
+      border-radius: 12px;
+      background: rgba(0,0,0,0.04);
+    }
+    .rank-num { font-family: var(--font-display); font-size: 18px; width: 20px; text-align: center; flex-shrink: 0; }
+    .rank-swatch {
+      width: 42px; height: 42px;
+      border-radius: 8px;
+      border: var(--bw) solid var(--black);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      /* Color block stands in for an image you'll provide later.
+         Swap background for: url('assets/images/...') center/cover */
+    }
+    .rank-label { font-weight: 700; font-size: 12px; flex: 1; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.15; }
+    .rank-grip { font-size: 16px; opacity: 0.3; flex-shrink: 0; padding: 0 2px; }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <header class="site-header">
+      <a href="index.html" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back
+      </a>
+      <span class="header-wordmark">Community Ballot</span>
+      <span class="pill-btn" id="ballot-counter">1 / 6</span>
+    </header>
+
+    <main class="page-scroll">
+
+      <div class="ballot-progress">
+        <div class="progress-dot active" id="dot-0"></div>
+        <div class="progress-dot" id="dot-1"></div>
+        <div class="progress-dot" id="dot-2"></div>
+        <div class="progress-dot" id="dot-3"></div>
+        <div class="progress-dot" id="dot-4"></div>
+        <div class="progress-dot" id="dot-5"></div>
+      </div>
+
+      <div class="ballot-hero">
+        <span class="section-tag section-tag--yellow" style="align-self:flex-start;">Dream Big</span>
+        <p class="ballot-hero-title">Dream of what you want for your neighborhood</p>
+        <p class="ballot-hero-sub">No dream is too big or too small. Tell us what you'd love to see where you live — this is how we dream the city forward together.</p>
+      </div>
+
+      <!-- Q1 — pick up to 3 -->
+      <div class="ballot-screen active" id="q0">
+        <div class="ballot-q">
+          <p class="ballot-q-num">Question 1 of 6</p>
+          <p class="ballot-q-text">What does your neighborhood need most?</p>
+          <p class="ballot-q-hint">Pick up to 3.</p>
+        </div>
+        <div class="ballot-options">
+          <div class="ballot-multi-grid">
+            <div class="ballot-multi-opt" data-group="q0" data-value="Extreme Heat"><span class="opt-emoji">🌡️</span>Extreme Heat</div>
+            <div class="ballot-multi-opt" data-group="q0" data-value="Public Transit"><span class="opt-emoji">🚌</span>Public Transit</div>
+            <div class="ballot-multi-opt" data-group="q0" data-value="Housing Costs"><span class="opt-emoji">🏠</span>Housing Costs</div>
+            <div class="ballot-multi-opt" data-group="q0" data-value="Water & Flooding"><span class="opt-emoji">💧</span>Water & Flooding</div>
+            <div class="ballot-multi-opt" data-group="q0" data-value="Green Space"><span class="opt-emoji">🌳</span>Green Space</div>
+            <div class="ballot-multi-opt" data-group="q0" data-value="Air Quality"><span class="opt-emoji">🏗️</span>Air Quality</div>
+            <div class="ballot-multi-opt" data-group="q0" data-value="Energy Bills"><span class="opt-emoji">💡</span>Energy Bills</div>
+            <div class="ballot-multi-opt" data-group="q0" data-value="Healthcare"><span class="opt-emoji">🏥</span>Healthcare</div>
+          </div>
+        </div>
+        <div class="ballot-nav">
+          <button class="btn btn--purple" onclick="nextQuestion(0)">Next →</button>
+        </div>
+      </div>
+
+      <!-- Q2 — drag to rank -->
+      <div class="ballot-screen" id="q1">
+        <div class="ballot-q">
+          <p class="ballot-q-num">Question 2 of 6</p>
+          <p class="ballot-q-text">Rank what would make your block a dream to live on</p>
+          <p class="ballot-q-hint">Drag to reorder — #1 is what matters most to you.</p>
+        </div>
+        <div class="rank-list" id="rank-list">
+          <div class="rank-item" data-value="Green & Open Space">
+            <span class="rank-num">1</span>
+            <span class="rank-swatch" style="background:var(--green-lt);">🌳</span>
+            <span class="rank-label">Green &amp; Open Space</span>
+            <span class="rank-grip">⠿</span>
+          </div>
+          <div class="rank-item" data-value="Getting Around Easily">
+            <span class="rank-num">2</span>
+            <span class="rank-swatch" style="background:var(--teal);">🚲</span>
+            <span class="rank-label">Getting Around Easily</span>
+            <span class="rank-grip">⠿</span>
+          </div>
+          <div class="rank-item" data-value="Affordable Homes">
+            <span class="rank-num">3</span>
+            <span class="rank-swatch" style="background:var(--purple);">🏠</span>
+            <span class="rank-label">Affordable Homes</span>
+            <span class="rank-grip">⠿</span>
+          </div>
+          <div class="rank-item" data-value="Arts, Food & Culture">
+            <span class="rank-num">4</span>
+            <span class="rank-swatch" style="background:var(--pink);">🎨</span>
+            <span class="rank-label">Arts, Food &amp; Culture</span>
+            <span class="rank-grip">⠿</span>
+          </div>
+          <div class="rank-item" data-value="Safety & Care">
+            <span class="rank-num">5</span>
+            <span class="rank-swatch" style="background:var(--orange);">🤝</span>
+            <span class="rank-label">Safety &amp; Care</span>
+            <span class="rank-grip">⠿</span>
+          </div>
+        </div>
+        <div class="ballot-nav">
+          <button class="btn btn--outline btn--sm" onclick="prevQuestion(1)">← Back</button>
+          <button class="btn btn--purple" onclick="nextQuestion(1)">Next →</button>
+        </div>
+      </div>
+
+      <!-- Q3 — feeling rating -->
+      <div class="ballot-screen" id="q2">
+        <div class="ballot-q">
+          <p class="ballot-q-num">Question 3 of 6</p>
+          <p class="ballot-q-text">How do you feel about your block today?</p>
+        </div>
+        <div class="ballot-options" style="padding:0 14px;">
+          <div class="rating-row">
+            <button class="rating-btn" data-val="1">😤</button>
+            <button class="rating-btn" data-val="2">😕</button>
+            <button class="rating-btn" data-val="3">😐</button>
+            <button class="rating-btn" data-val="4">🙂</button>
+            <button class="rating-btn" data-val="5">🤩</button>
+          </div>
+          <div class="rating-labels"><span>Frustrated</span><span>Hopeful</span></div>
+        </div>
+        <div class="ballot-nav">
+          <button class="btn btn--outline btn--sm" onclick="prevQuestion(2)">← Back</button>
+          <button class="btn btn--purple" onclick="nextQuestion(2)">Next →</button>
+        </div>
+      </div>
+
+      <!-- Q4 — multi-select -->
+      <div class="ballot-screen" id="q3">
+        <div class="ballot-q">
+          <p class="ballot-q-num">Question 4 of 6</p>
+          <p class="ballot-q-text">What gets in the way of you getting involved?</p>
+          <p class="ballot-q-hint">Pick all that apply.</p>
+        </div>
+        <div class="ballot-options">
+          <div class="ballot-opt" data-group="q3" data-multi="true" data-value="Don't know where to start"><span class="opt-dot"></span>I don't know where to start</div>
+          <div class="ballot-opt" data-group="q3" data-multi="true" data-value="Voice won't matter"><span class="opt-dot"></span>I feel like my voice won't matter</div>
+          <div class="ballot-opt" data-group="q3" data-multi="true" data-value="Not enough time"><span class="opt-dot"></span>Not enough time</div>
+          <div class="ballot-opt" data-group="q3" data-multi="true" data-value="Language/accessibility"><span class="opt-dot"></span>Language or accessibility barriers</div>
+          <div class="ballot-opt" data-group="q3" data-multi="true" data-value="Already engaged"><span class="opt-dot"></span>Nothing — I'm already engaged!</div>
+        </div>
+        <div class="ballot-nav">
+          <button class="btn btn--outline btn--sm" onclick="prevQuestion(3)">← Back</button>
+          <button class="btn btn--purple" onclick="nextQuestion(3)">Next →</button>
+        </div>
+      </div>
+
+      <!-- Q5 — multi-select -->
+      <div class="ballot-screen" id="q4">
+        <div class="ballot-q">
+          <p class="ballot-q-num">Question 5 of 6</p>
+          <p class="ballot-q-text">What kind of community moments do you want more of?</p>
+          <p class="ballot-q-hint">Pick all that apply.</p>
+        </div>
+        <div class="ballot-options">
+          <div class="ballot-multi-grid">
+            <div class="ballot-multi-opt" data-group="q4" data-value="Action Parties"><span class="opt-emoji">🎉</span>Action Parties</div>
+            <div class="ballot-multi-opt" data-group="q4" data-value="Town Halls"><span class="opt-emoji">🏛️</span>Town Halls</div>
+            <div class="ballot-multi-opt" data-group="q4" data-value="Online Actions"><span class="opt-emoji">📱</span>Online Actions</div>
+            <div class="ballot-multi-opt" data-group="q4" data-value="Workshops"><span class="opt-emoji">📚</span>Workshops</div>
+            <div class="ballot-multi-opt" data-group="q4" data-value="Neighborhood Walks"><span class="opt-emoji">🚶</span>Neighborhood Walks</div>
+            <div class="ballot-multi-opt" data-group="q4" data-value="Letter Campaigns"><span class="opt-emoji">✍️</span>Letter Campaigns</div>
+          </div>
+        </div>
+        <div class="ballot-nav">
+          <button class="btn btn--outline btn--sm" onclick="prevQuestion(4)">← Back</button>
+          <button class="btn btn--purple" onclick="nextQuestion(4)">Next →</button>
+        </div>
+      </div>
+
+      <!-- Q6 — open dream + contact -->
+      <div class="ballot-screen" id="q5">
+        <div class="ballot-q">
+          <p class="ballot-q-num">Question 6 of 6</p>
+          <p class="ballot-q-text">If you could change one thing about your block, what would it be?</p>
+        </div>
+        <div class="ballot-options" style="padding:0 14px;">
+          <textarea class="form-textarea" id="open-response" placeholder="Dream big — there are no wrong answers..." rows="4"></textarea>
+          <div class="form-group mt-8">
+            <label class="form-label">Your neighborhood (optional)</label>
+            <input class="form-input" id="ballot-neighborhood" type="text" placeholder="e.g. Bushwick, Brooklyn">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email (to hear what we build together)</label>
+            <input class="form-input" id="ballot-email" type="email" placeholder="your@email.com">
+          </div>
+        </div>
+        <div class="ballot-nav">
+          <button class="btn btn--outline btn--sm" onclick="prevQuestion(5)">← Back</button>
+          <button class="btn btn--purple" onclick="submitBallot()">Submit Dream 🗳️</button>
+        </div>
+      </div>
+
+      <!-- Complete -->
+      <div class="ballot-complete" id="ballot-done">
+        <span class="ballot-complete-icon">🗳️</span>
+        <p class="ballot-complete-title">Your dream is in!</p>
+        <p class="ballot-complete-sub">Thank you for dreaming with us. Every voice helps us picture — and build — a better block, together.</p>
+        <a href="action-map.html" class="btn btn--black" style="width:100%;">Take an Action Now →</a>
+        <a href="dream-your-city.html" class="btn btn--purple" style="width:100%;">Add to the Dream Whiteboard</a>
+        <a href="index.html" class="btn btn--outline" style="width:100%;">Back to Home</a>
+      </div>
+
+    </main>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    /* ============================================================
+       BACKEND ENDPOINT
+       Paste your Google Apps Script Web App URL between the quotes.
+       Leave empty to just log responses to the console for testing.
+       ============================================================ */
+    const BALLOT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzfxDLSFCvH7niNSxbY7_vZn1nwK9YtnN0jrAUCF6UqQpq_V8PfwbwAzTEaQkRdG5p0/exec';
+
+    let currentQ = 0;
+    const total = 6;
+
+    /* ---- Q1 / Q5 multi-select (Q1 capped at 3) ---- */
+    document.querySelectorAll('.ballot-multi-opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        const group = opt.dataset.group;
+        if (!opt.classList.contains('selected')) {
+          const max = group === 'q0' ? 3 : Infinity;
+          const count = document.querySelectorAll(`.ballot-multi-opt[data-group="${group}"].selected`).length;
+          if (count >= max) { showToast('You can pick up to 3'); return; }
+        }
+        opt.classList.toggle('selected');
+      });
+    });
+
+    /* ---- Q4 multi-select pills (single-select pills also supported) ---- */
+    document.querySelectorAll('.ballot-opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        if (opt.dataset.multi === 'true') {
+          opt.classList.toggle('selected');
+        } else {
+          document.querySelectorAll(`.ballot-opt[data-group="${opt.dataset.group}"]`).forEach(o => o.classList.remove('selected'));
+          opt.classList.add('selected');
+        }
+      });
+    });
+
+    /* ---- Q3 rating ---- */
+    document.querySelectorAll('.rating-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.rating-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      });
+    });
+
+    /* ---- Q2 drag-to-rank ---- */
+    (function makeSortable() {
+      const list = document.getElementById('rank-list');
+      if (!list) return;
+      let dragEl = null, placeholder = null, offsetY = 0;
+
+      function renumber() {
+        list.querySelectorAll('.rank-item').forEach((it, i) => {
+          it.querySelector('.rank-num').textContent = i + 1;
+        });
+      }
+
+      list.querySelectorAll('.rank-item').forEach(item => {
+        item.addEventListener('pointerdown', e => {
+          dragEl = item;
+          const rect = item.getBoundingClientRect();
+          offsetY = e.clientY - rect.top;
+          item.setPointerCapture(e.pointerId);
+          item.classList.add('dragging');
+          placeholder = document.createElement('div');
+          placeholder.className = 'rank-placeholder';
+          placeholder.style.height = rect.height + 'px';
+          item.after(placeholder);
+          item.style.position = 'fixed';
+          item.style.zIndex = '1000';
+          item.style.width = rect.width + 'px';
+          item.style.left = rect.left + 'px';
+          item.style.top = (e.clientY - offsetY) + 'px';
+        });
+
+        item.addEventListener('pointermove', e => {
+          if (dragEl !== item) return;
+          item.style.top = (e.clientY - offsetY) + 'px';
+          const others = [...list.querySelectorAll('.rank-item:not(.dragging)')];
+          let placed = false;
+          for (const sib of others) {
+            const r = sib.getBoundingClientRect();
+            if (e.clientY < r.top + r.height / 2) {
+              list.insertBefore(placeholder, sib);
+              placed = true;
+              break;
+            }
+          }
+          if (!placed) list.appendChild(placeholder);
+        });
+
+        item.addEventListener('pointerup', () => {
+          if (dragEl !== item) return;
+          item.classList.remove('dragging');
+          item.style.position = ''; item.style.top = ''; item.style.left = '';
+          item.style.width = ''; item.style.zIndex = '';
+          list.insertBefore(item, placeholder);
+          placeholder.remove();
+          dragEl = null;
+          renumber();
+        });
+      });
+    })();
+
+    /* ---- Navigation ---- */
+    function updateProgress(q) {
+      document.getElementById('ballot-counter').textContent = `${q + 1} / ${total}`;
+      for (let i = 0; i < total; i++) {
+        const dot = document.getElementById('dot-' + i);
+        dot.classList.remove('done', 'active');
+        if (i < q) dot.classList.add('done');
+        else if (i === q) dot.classList.add('active');
+      }
+    }
+    function nextQuestion(c) {
+      document.getElementById('q' + c).classList.remove('active');
+      currentQ = c + 1;
+      if (currentQ < total) {
+        document.getElementById('q' + currentQ).classList.add('active');
+        updateProgress(currentQ);
+        document.querySelector('.page-scroll').scrollTo({ top: 0 });
+      }
+    }
+    function prevQuestion(c) {
+      document.getElementById('q' + c).classList.remove('active');
+      currentQ = c - 1;
+      document.getElementById('q' + currentQ).classList.add('active');
+      updateProgress(currentQ);
+      document.querySelector('.page-scroll').scrollTo({ top: 0 });
+    }
+
+    /* ---- Collect + submit ---- */
+    function valOf(el) { return el.dataset.value || el.textContent.trim(); }
+
+    function collectAnswers() {
+      const issues   = [...document.querySelectorAll('.ballot-multi-opt[data-group="q0"].selected')].map(valOf);
+      const ranking  = [...document.querySelectorAll('#rank-list .rank-item')].map(i => i.dataset.value);
+      const feelEl   = document.querySelector('.rating-btn.selected');
+      const barriers = [...document.querySelectorAll('.ballot-opt[data-group="q3"].selected')].map(valOf);
+      const actions  = [...document.querySelectorAll('.ballot-multi-opt[data-group="q4"].selected')].map(valOf);
+      return {
+        timestamp:    new Date().toISOString(),
+        issues:       issues.join('; '),
+        ranking:      ranking.join(' > '),
+        feeling:      feelEl ? feelEl.dataset.val : '',
+        barriers:     barriers.join('; '),
+        actions:      actions.join('; '),
+        dream:        document.getElementById('open-response').value.trim(),
+        neighborhood: document.getElementById('ballot-neighborhood').value.trim(),
+        email:        document.getElementById('ballot-email').value.trim()
+      };
+    }
+
+    function submitBallot() {
+      const data = collectAnswers();
+
+      if (BALLOT_ENDPOINT) {
+        // no-cors + text/plain avoids a CORS preflight to Apps Script
+        fetch(BALLOT_ENDPOINT, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(data)
+        }).catch(() => {/* fire-and-forget */});
+      } else {
+        console.log('Ballot response (no endpoint set yet):', data);
+      }
+
+      // Show the thank-you screen
+      document.getElementById('q5').classList.remove('active');
+      document.getElementById('ballot-done').classList.add('active');
+      document.querySelector('.ballot-hero').style.display = 'none';
+      document.querySelector('.ballot-progress').style.display = 'none';
+      document.getElementById('ballot-counter').style.display = 'none';
+      document.querySelector('.page-scroll').scrollTo({ top: 0 });
+    }
+  </script>
+</body>
+</html>

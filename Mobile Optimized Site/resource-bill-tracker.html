@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#E8DFCF">
+  <title>Bill Tracker — CAP</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .res-hero {
+      background: var(--orange);
+      border-bottom: var(--bw) solid var(--black);
+      padding: 20px 14px 18px;
+      color: var(--white);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .res-hero .section-headline { color: var(--white); }
+    .res-hero .section-sub { color: rgba(255,255,255,0.85); }
+    .res-hero .section-tag { color: var(--black); }
+
+    .tracker-status {
+      text-align: center; padding: 22px 16px; opacity: 0.6;
+      font-size: 13px; font-weight: 400;
+    }
+    .tracker-status span { font-size: 32px; display: block; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <header class="site-header">
+      <a href="resources.html" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Library
+      </a>
+      <span class="header-wordmark">Bill Tracker</span>
+      <div></div>
+    </header>
+
+    <main class="page-scroll">
+
+      <div class="res-hero">
+        <span class="section-tag section-tag--yellow" style="align-self:flex-start;">Live Tracker</span>
+        <p class="section-headline">NYC Bills,<br>Live.</p>
+        <p class="section-sub">City-level bills worth watching — pulled straight from our tracker and updated automatically.</p>
+      </div>
+
+      <div class="page-content">
+        <div id="bill-list" class="stack">
+          <div class="tracker-status" id="tracker-status">
+            <span>📡</span>
+            Loading the latest bills…
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    /* ============================================================
+       LIVE BILL TRACKER
+       Paste your published-CSV URL below. To get it:
+       1. Open the bill-tracker Google Sheet.
+       2. Switch to the TAB that holds the actual bill rows.
+       3. File → Share → Publish to web.
+       4. Under "Link", pick that specific tab + "Comma-separated values (.csv)".
+       5. Publish, copy the URL (looks like
+          https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?gid=123&single=true&output=csv )
+       6. Paste it between the quotes below.
+       ============================================================ */
+    // gviz endpoint = reads the shared sheet directly + sends CORS headers
+    // (more reliable in-browser than the /pub published CSV, which redirects
+    // to a host that strips CORS). gid 1993264520 = the bills tab.
+    const BILL_CSV_URL = 'https://docs.google.com/spreadsheets/d/1MPTfropWvYo_p5rIpbj_Wdk_tgOtCsNobZIXkvdurQM/gviz/tq?tqx=out:csv&gid=1993264520';
+
+    const statusEl = document.getElementById('tracker-status');
+    const listEl = document.getElementById('bill-list');
+
+    if (!BILL_CSV_URL) {
+      statusEl.innerHTML = '<span>🔌</span>Not connected yet — publish the bill tab to the web as CSV and paste the link into resource-bill-tracker.html (instructions in the code).';
+    } else {
+      loadBills();
+    }
+
+    function loadBills() {
+      fetch(BILL_CSV_URL)
+        .then(r => r.text())
+        .then(txt => render(parseCSV(txt)))
+        .catch(() => {
+          statusEl.innerHTML = '<span>⚠️</span>Couldn\'t load the tracker. <a href="https://docs.google.com/spreadsheets/d/1MPTfropWvYo_p5rIpbj_Wdk_tgOtCsNobZIXkvdurQM/edit" target="_blank" rel="noopener" style="font-weight:700;color:var(--teal-dk);">Open the sheet ↗</a>';
+        });
+    }
+
+    /* Minimal CSV parser (handles quotes, commas, newlines) */
+    function parseCSV(text) {
+      const rows = []; let row = [], cur = '', q = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (q) {
+          if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+          else cur += c;
+        } else {
+          if (c === '"') q = true;
+          else if (c === ',') { row.push(cur); cur = ''; }
+          else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+          else if (c !== '\r') cur += c;
+        }
+      }
+      if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+      return rows;
+    }
+
+    function findCol(headers, keywords) {
+      for (let i = 0; i < headers.length; i++) {
+        const h = (headers[i] || '').toLowerCase();
+        if (keywords.some(k => h.includes(k))) return i;
+      }
+      return -1;
+    }
+
+    function statusClass(s) {
+      s = (s || '').toLowerCase();
+      if (/pass|enact|law|signed/.test(s))        return 'passed';
+      if (/committee|hearing|review|referred|laid over|in comm/.test(s)) return 'committee';
+      if (/urgent|deadline/.test(s))               return 'urgent';
+      if (/active|introduc|moving|progress/.test(s)) return 'active';
+      if (/watch|propos|pending/.test(s))          return 'watch';
+      return 'resource';
+    }
+
+    function render(rows) {
+      if (!rows.length) { statusEl.innerHTML = '<span>🤷</span>No bills found yet.'; return; }
+
+      // Find the header row (first row with a recognizable "bill/title" column)
+      let headerIdx = 0;
+      for (let i = 0; i < Math.min(rows.length, 8); i++) {
+        if (findCol(rows[i], ['bill', 'title', 'name', 'legislation']) !== -1) { headerIdx = i; break; }
+      }
+      const headers = rows[headerIdx];
+      const cTitle  = findCol(headers, ['name', 'bill', 'title', 'legislation']);
+      const cStatus = findCol(headers, ['status', 'stage']);
+      // Prefer the cleaned "Summary" column over "Original Summary"
+      let   cDesc   = headers.findIndex(h => (h || '').trim().toLowerCase() === 'summary');
+      if (cDesc === -1) cDesc = findCol(headers, ['summary', 'description', 'about', 'detail', 'what']);
+      const cLink   = findCol(headers, ['link', 'url']);
+      const cMeta   = findCol(headers, ['category', 'topic', 'district', 'borough']);
+      const cFile   = findCol(headers, ['file', 'number']);
+
+      const cards = [];
+      for (let i = headerIdx + 1; i < rows.length; i++) {
+        const r = rows[i];
+        const title = (cTitle > -1 ? r[cTitle] : r[0] || '').trim();
+        if (!title) continue;
+        const status = cStatus > -1 ? (r[cStatus] || '').trim() : '';
+        const desc   = cDesc   > -1 ? (r[cDesc]   || '').trim() : '';
+        const link   = cLink   > -1 ? (r[cLink]   || '').trim() : '';
+        const meta   = cMeta   > -1 ? (r[cMeta]   || '').trim() : '';
+        const fileNo = cFile   > -1 ? (r[cFile]   || '').trim() : '';
+
+        cards.push(`
+          <div class="resource-card card-accent card-accent--${status ? statusClass(status) : 'resource'}">
+            <div class="resource-card-header">
+              <p class="resource-card-title">${esc(title)}</p>
+              ${status ? `<span class="status-badge status--${statusClass(status)}">${esc(status)}</span>` : ''}
+            </div>
+            <div class="resource-card-body">
+              ${desc ? `<p class="resource-card-desc">${esc(desc)}</p>` : ''}
+              <div class="resource-card-footer">
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  ${fileNo ? `<span class="meta-chip">${esc(fileNo)}</span>` : ''}
+                  ${meta ? `<span class="meta-chip">${esc(meta)}</span>` : ''}
+                </div>
+                ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener" class="learn-more-link">Details →</a>` : ''}
+              </div>
+            </div>
+          </div>
+        `);
+      }
+
+      listEl.innerHTML = cards.length
+        ? cards.join('')
+        : '<div class="tracker-status"><span>🤷</span>No bills found in the sheet yet.</div>';
+      if (window.capFixGlyphs) window.capFixGlyphs(listEl);
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"]/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[m]));
+    }
+  </script>
+</body>
+</html>
